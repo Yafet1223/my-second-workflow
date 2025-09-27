@@ -1,0 +1,146 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        0
+      ],
+      "id": "a55338c2-fb0d-44f7-8ecd-110bdc5531bb",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://zenquotes.io/api/random",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        432,
+        0
+      ],
+      "id": "4ec9f952-7f6a-49a6-9240-54dc732b147f",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ec99f48d-175d-4b5c-9052-185ccb7f444b",
+              "name": "quotted",
+              "value": "={{ $json.q }} - {{ $json.a }}\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        0
+      ],
+      "id": "60f2d572-b106-451c-8c7b-4598095e1e35",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        0
+      ],
+      "id": "946bf461-81a0-4999-974e-39ef4a7d66d5",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "chatId": "1125842194",
+        "text": "={{ $json.quotted }}\n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        848,
+        0
+      ],
+      "id": "92af408b-a9f6-43e7-afb4-2b0c2f24ff8f",
+      "name": "Send a text message",
+      "webhookId": "fc3c1a75-97fd-4b33-9f9c-7807d80341f6",
+      "credentials": {
+        "telegramApi": {
+          "id": "PwKP3gowAZneodn1",
+          "name": "Telegram account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        []
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "12ce59f8-bff4-42de-9099-36b39ab4376b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "32881821dc9061381896dd807dea5f6ea23d26618fd34d55f6c188f4b55652ba"
+  },
+  "id": "hT3c4zP1ML3tKivb",
+  "tags": []
+}
